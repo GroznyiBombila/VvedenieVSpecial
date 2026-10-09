@@ -1,20 +1,21 @@
-"""
-a=int(input("введите число: "))
-b=str(input("введите операцию: "))
-c=int(input("Введите второе число: "))
-print("Ответ: ",end="")
-if(b not in "+-*/"):
-    print("Чо ты ввел")
-elif b=="+":
-    print(a+c)
-elif b=="-":
-    print(a-c)
-elif b=="*":
-    print(a*c)
-else:
-    print(a/c)
-    """
-from func import *
+def sum(a,c):
+    """Выводит сумму а и б"""
+    return a+c
+def raz(a,c):
+    """Выводит разность а и б"""
+    return a-c
+def proiz(a,c):
+    """Выводит произведение а на б"""
+    return a*c
+def chas(a,c):
+    """Выводит частное а на б"""
+    return a/c
+def cho(a,c):
+    """Не надо вводить мусор"""
+    return "Чо ты ввел"
+def tupoy():
+    """Для тяжелых клиентов"""
+    return "Вы местом ошиблись"
 while True:
     try:
         a=int(input("Введите первое число: "))
