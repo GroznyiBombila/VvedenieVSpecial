@@ -1,8 +1,13 @@
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
 
-FILE = "tested.csv"
+FOLDER = Path(__file__).resolve().parent
+FILE = FOLDER / "tested.csv"
+PROCESSED = FOLDER / "titanic_processed.csv"
+STATISTICS = FOLDER / "titanic_statistics.csv"
 
 pd.set_option("display.width", 200)
 pd.set_option("display.max_columns", None)
@@ -19,17 +24,17 @@ title("Часть II. Загрузка и первичный анализ дан
 try:
     df = pd.read_csv(FILE)
 except FileNotFoundError:
-    print(f"Файл {FILE} не найден. Положи CSV рядом со скриптом или поменяй FILE.")
-    raise SystemExit
+    print(f"Файл {FILE.name} не найден. Скачай CSV по ссылке из answers.md и положи рядом со скриптом.")
+    raise SystemExit(1)
 
 required = ["Age", "Sex", "Pclass", "Fare", "Embarked", "Cabin", "Survived"]
 absent = [name for name in required if name not in df.columns]
 if absent:
     print("В файле нет столбцов:", ", ".join(absent))
-    print("Нужен набор Titanic с настоящей колонкой Survived, значения придумывать нельзя.")
-    raise SystemExit
+    print("Нужен CSV с колонкой Survived. Ссылка на исходный файл есть в answers.md.")
+    raise SystemExit(1)
 
-print("[6] Файл загружен:", FILE)
+print("[6] Файл загружен:", FILE.name)
 
 try:
     n = int(input("[7] Сколько первых строк вывести: "))
@@ -142,6 +147,7 @@ work = df.assign(AgeKnown=age_known)
 title("Часть IV. Анализ данных с помощью NumPy")
 print("Возраст в этой и следующих частях берётся только из известных значений (без заполненных")
 print("медианой), чтобы выдуманные возрасты не искажали средние и фильтры.")
+print("Доли по Survived описывают метки исходного CSV.")
 
 sex = work["Sex"].to_numpy()
 survived = work["Survived"].to_numpy()
@@ -152,12 +158,24 @@ male = sex == "male"
 female = sex == "female"
 everyone = np.ones(len(sex), dtype=bool)
 
+
+def mean_age(mask):
+    values = age[mask & ~np.isnan(age)]
+    return values.mean() if values.size else np.nan
+
+
+def show_age(value):
+    return f"{value:.2f}" if not np.isnan(value) else "нет данных"
+
+
 print(f"\n[31] Общий процент выживших: {np.mean(survived) * 100:.2f}%")
 print(f"[32] Выжили мужчины: {np.mean(survived[male]) * 100:.2f}%, женщины: {np.mean(survived[female]) * 100:.2f}%")
-print(f"[33] Средний возраст мужчин: {np.nanmean(age[male]):.2f}, женщин: {np.nanmean(age[female]):.2f}")
+print(f"[33] Средний возраст мужчин: {show_age(mean_age(male))}, женщин: {show_age(mean_age(female))}")
 print("[34] Средний возраст выживших и погибших:")
 for label, mask in [("мужчины", male), ("женщины", female)]:
-    print(f"     {label}: выжившие {np.nanmean(age[mask & (survived == 1)]):.2f}, погибшие {np.nanmean(age[mask & (survived == 0)]):.2f}")
+    mean_survived = show_age(mean_age(mask & (survived == 1)))
+    mean_died = show_age(mean_age(mask & (survived == 0)))
+    print(f"     {label}: выжившие {mean_survived}, погибшие {mean_died}")
 print(f"[35] Билет: min {np.nanmin(fare):.2f}, max {np.nanmax(fare):.2f}, средняя {np.nanmean(fare):.2f}")
 print(f"[36] Стандартное отклонение возраста: {np.nanstd(age, ddof=1):.2f}")
 
@@ -169,9 +187,9 @@ compare_sex = pd.DataFrame(
 )
 for name, mask in groups.items():
     compare_sex.loc["Доля выживших, %", name] = np.mean(survived[mask]) * 100
-    compare_sex.loc["Средний возраст", name] = np.nanmean(age[mask])
-    compare_sex.loc["Средний возраст выживших", name] = np.nanmean(age[mask & (survived == 1)])
-    compare_sex.loc["Средний возраст погибших", name] = np.nanmean(age[mask & (survived == 0)])
+    compare_sex.loc["Средний возраст", name] = mean_age(mask)
+    compare_sex.loc["Средний возраст выживших", name] = mean_age(mask & (survived == 1))
+    compare_sex.loc["Средний возраст погибших", name] = mean_age(mask & (survived == 0))
     compare_sex.loc["Средняя цена билета", name] = np.nanmean(fare[mask])
 print("\nСравнительная таблица:")
 print(compare_sex.round(2))
@@ -225,14 +243,14 @@ print(f"     Больше всего выживших в классе {best_clas
 
 
 title("Часть VII. Сохранение результатов")
-df.to_csv("titanic_processed.csv", index=False)
+df.to_csv(PROCESSED, index=False)
 print("[40] Сохранён titanic_processed.csv")
 
-by_class_sex.to_csv("titanic_statistics.csv", index=False)
+by_class_sex.to_csv(STATISTICS, index=False)
 print("[41] Сохранён titanic_statistics.csv")
 
-check = pd.read_csv("titanic_processed.csv")
-check_stats = pd.read_csv("titanic_statistics.csv")
+check = pd.read_csv(PROCESSED)
+check_stats = pd.read_csv(STATISTICS)
 print("[42] Проверка titanic_processed.csv:")
 print("     Размер совпадает:", check.shape == df.shape, check.shape)
 print("     Столбцы совпадают:", list(check.columns) == list(df.columns))
