@@ -1,0 +1,13 @@
+﻿Столбец,Пропусков,Процент от строк
+PassengerId,0,0.0
+Survived,0,0.0
+Pclass,0,0.0
+Name,0,0.0
+Sex,0,0.0
+Age,86,20.57
+SibSp,0,0.0
+Parch,0,0.0
+Ticket,0,0.0
+Fare,1,0.24
+Cabin,327,78.23
+Embarked,0,0.0

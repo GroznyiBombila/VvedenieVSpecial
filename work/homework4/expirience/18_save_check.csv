@@ -1,0 +1,5 @@
+﻿Проверка,Результат
+titanic_processed.csv: размер совпадает,да
+titanic_processed.csv: столбцы совпадают,да
+titanic_processed.csv: пропуски совпадают,да
+titanic_statistics.csv: размер совпадает,да

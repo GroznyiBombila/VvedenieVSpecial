@@ -1,0 +1,11 @@
+﻿PassengerId,Survived,Pclass,Name,Sex,Age,SibSp,Parch,Ticket,Fare,Embarked,AgeKnown
+901,0,3,"Davies, Mr. John Samuel",male,21.0,2,0,A/4 48871,24.15,S,21.0
+917,0,3,"Robins, Mr. Alexander A",male,50.0,1,0,A/5. 3337,14.5,S,50.0
+921,0,3,"Samaan, Mr. Elias",male,27.0,2,0,2662,21.6792,C,
+924,1,3,"Dean, Mrs. Bertram (Eva Georgetta Light)",female,33.0,1,2,C.A. 2315,20.575,S,33.0
+925,1,3,"Johnston, Mrs. Andrew G (Elizabeth Lily"" Watson)""",female,27.0,1,2,W./C. 6607,23.45,S,
+931,0,3,"Hee, Mr. Ling",male,27.0,0,0,1601,56.4958,S,
+932,0,3,"Karun, Mr. Franz",male,39.0,0,1,349256,13.4167,C,39.0
+941,1,3,"Coutts, Mrs. William (Winnie Minnie"" Treanor)""",female,36.0,0,2,C.A. 37671,15.9,S,36.0
+947,0,3,"Rice, Master. Albert",male,10.0,4,1,382652,29.125,Q,10.0
+950,0,3,"Davison, Mr. Thomas Henry",male,27.0,1,0,386525,16.1,S,

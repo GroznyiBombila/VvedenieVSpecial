@@ -1,0 +1,13 @@
+﻿Столбец,Тип данных,Вид признака
+PassengerId,int64,идентификатор
+Survived,int64,категориальный
+Pclass,int64,категориальный
+Name,str,категориальный
+Sex,str,категориальный
+Age,float64,числовой
+SibSp,int64,числовой
+Parch,int64,числовой
+Ticket,str,категориальный
+Fare,float64,числовой
+Cabin,str,категориальный
+Embarked,str,категориальный

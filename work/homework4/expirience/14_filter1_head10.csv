@@ -1,0 +1,11 @@
+﻿PassengerId,Survived,Pclass,Name,Sex,Age,SibSp,Parch,Ticket,Fare,Embarked,AgeKnown
+903,0,1,"Jones, Mr. Charles Cresson",male,46.0,0,0,694,26.0,S,46.0
+912,0,1,"Rothschild, Mr. Martin",male,55.0,1,0,PC 17603,59.4,C,55.0
+920,0,1,"Brady, Mr. John Bertram",male,41.0,0,0,113054,30.5,S,41.0
+938,0,1,"Chevre, Mr. Paul Romaine",male,45.0,0,0,PC 17594,29.7,C,45.0
+959,0,1,"Moore, Mr. Clarence Bloomfield",male,47.0,0,0,113796,42.4,S,47.0
+960,0,1,"Tucker, Mr. Gilbert Milligan Jr",male,31.0,0,0,2543,28.5375,C,31.0
+967,0,1,"Keeping, Mr. Edwin",male,32.5,0,0,113503,211.5,C,32.5
+973,0,1,"Straus, Mr. Isidor",male,67.0,1,0,PC 17483,221.7792,S,67.0
+974,0,1,"Case, Mr. Howard Brown",male,49.0,0,0,19924,26.0,S,49.0
+1010,0,1,"Beattie, Mr. Thomson",male,36.0,0,0,13050,75.2417,C,36.0
