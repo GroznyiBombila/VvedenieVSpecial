@@ -48,7 +48,7 @@ s=[x**2 if x<5 else x**3 for x in a if x%2==0 and x!=5]
 1. Добавление удаление предметов
 2. Изменение свойств предметов
 Генерация сидов.72брад
-# Урок 4 -
+# Урок 4 - [Папка](work/homework4)
 чота про базы данных csv пятерочку cloudflare
 open - не надо, with open, имя файла с расширением C:/users/Ya/PyCharmProjects/folder/word.txt - абсолютный, полный путь
 относительный - .../word.txt
@@ -59,3 +59,4 @@ import numpy as np
 Data Frame - вся таблица целиком, например нужны все типы данных
 Series - конкретный атрибут
 kaggle - данные
+Все таблички ответики в [Папка](work/homework4/expirirence)
